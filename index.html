@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eu Motorista</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Página Inicial -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <div class="logo-container">
+                <h1>🚌 Eu Motorista</h1>
+                <p>Seu assistente rodoviário</p>
+            </div>
+            <div class="main-buttons">
+                <button class="btn btn-primary btn-full" onclick="showPage('prestacao-page')">
+                    📊 Prestação de Conta
+                </button>
+                <button class="btn btn-primary btn-full" onclick="showPage('folha-ponto-page')">
+                    ⏰ Folha de Ponto
+                </button>
+                <button class="btn btn-primary btn-full" onclick="showPage('historico-page')">
+                    📚 Histórico
+                </button>
+            </div>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Prestação de Contas -->
+    <div id="prestacao-page" class="page">
+        <div class="container">
+            <header>
+                <h2>🚌 Prestação de Contas</h2>
+                <button class="btn btn-secondary btn-back" onclick="showPage('home-page')">Voltar</button>
+            </header>
+            <form id="prestacao-form" class="form-container">
+                <div class="form-group">
+                    <label for="roleta-inicial">Roleta Inicial</label>
+                    <input type="number" id="roleta-inicial" />
+                </div>
+                <div class="form-group">
+                    <label for="roleta-final">Roleta Final</label>
+                    <input type="number" id="roleta-final" />
+                </div>
+                <div class="form-group">
+                    <label for="gratuidades">Gratuidades</label>
+                    <input type="number" id="gratuidades" value="0" />
+                </div>
+                <div class="form-group">
+                    <label for="vt">VT</label>
+                    <input type="number" id="vt" value="0" />
+                </div>
+                <div class="form-group">
+                    <label for="valor-passagem">Valor da Passagem (R$)</label>
+                    <input type="text" id="valor-passagem" />
+                </div>
+                <div class="result-group">
+                    <p>Total de Passageiros: <span id="total-passageiros">0</span></p>
+                    <p>Total Não Pagantes: <span id="total-nao-pagantes">0</span></p>
+                    <p>Total Pagantes: <span id="total-pagantes">0</span></p>
+                    <p>Total a Pagar (R$): <span id="total-pagar">0,00</span></p>
+                </div>
+                <div class="buttons-row">
+                    <button type="button" class="btn btn-primary" onclick="calcularPrestacao()">Calcular</button>
+                    <button type="button" class="btn btn-secondary" onclick="limparPrestacao()">Limpar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarPrestacao()">Salvar</button>
+                </div>
+            </form>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Folha de Ponto -->
+    <div id="folha-ponto-page" class="page">
+        <div class="container">
+            <header>
+                <h2>⏰ Folha de Ponto</h2>
+                <button class="btn btn-secondary btn-back" onclick="showPage('home-page')">Voltar</button>
+            </header>
+            <form id="folha-ponto-form" class="form-container">
+                <div class="form-group">
+                    <label for="carga-horaria">Carga Horária Diária (HH:MM)</label>
+                    <input type="time" id="carga-horaria" />
+                </div>
+                <div class="form-group">
+                    <label for="hora-entrada">Hora de Entrada (HH:MM)</label>
+                    <input type="time" id="hora-entrada" />
+                </div>
+                <div class="form-group">
+                    <label for="hora-saida">Hora de Saída (HH:MM)</label>
+                    <input type="time" id="hora-saida" />
+                </div>
+                <div class="result-group">
+                    <p>Carga Horária do Dia: <span id="carga-dia">00:00</span></p>
+                    <p>Horas Extras: <span id="horas-extras">00:00</span></p>
+                </div>
+                <div class="buttons-row">
+                    <button type="button" class="btn btn-primary" onclick="calcularFolhaPonto()">Calcular</button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFolhaPonto()">Limpar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarFolhaPonto()">Salvar</button>
+                </div>
+            </form>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Histórico -->
+    <div id="historico-page" class="page">
+        <div class="container">
+            <header>
+                <h2>📚 Histórico</h2>
+                <button class="btn btn-secondary btn-back" onclick="showPage('home-page')">Voltar</button>
+            </header>
+            <div class="historico-buttons">
+                <button class="btn btn-primary" onclick="showPage('editar-page')">Editar</button>
+                <button class="btn btn-primary" onclick="showPage('apagar-page')">Apagar</button>
+                <button class="btn btn-primary" onclick="showPage('exportar-page')">Exportar</button>
+            </div>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Editar -->
+    <div id="editar-page" class="page">
+        <div class="container">
+            <header>
+                <h2>✏️ Editar Registro</h2>
+                <button class="btn btn-secondary btn-back" onclick="showPage('historico-page')">Voltar</button>
+            </header>
+            <form id="editar-form" class="form-container">
+                <div class="form-group">
+                    <label for="editar-data">Data</label>
+                    <input type="date" id="editar-data" />
+                </div>
+                <div id="editar-dados-container">
+                    <!-- dados do registro para editar aparecerão aqui -->
+                </div>
+                <div class="buttons-row">
+                    <button type="button" class="btn btn-primary" onclick="salvarEdicao()">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cancelarEdicao()">Cancelar</button>
+                </div>
+            </form>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Apagar -->
+    <div id="apagar-page" class="page">
+        <div class="container">
+            <header>
+                <h2>🗑️ Apagar Registro</h2>
+                <button class="btn btn-secondary btn-back" onclick="showPage('historico-page')">Voltar</button>
+            </header>
+            <form id="apagar-form" class="form-container">
+                <div class="form-group">
+                    <label for="apagar-data">Data</label>
+                    <input type="date" id="apagar-data" />
+                </div>
+                <div id="lista-registros-apagar"></div>
+                <div class="buttons-row">
+                    <button type="button" class="btn btn-primary" onclick="apagarRegistro()">Apagar Selecionado</button>
+                </div>
+            </form>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Exportar -->
+    <div id="exportar-page" class="page">
+        <div class="container">
+            <header>
+                <h2>📤 Exportar Dados</h2>
+                <button class="btn btn-secondary btn-back" onclick="showPage('historico-page')">Voltar</button>
+            </header>
+            <form id="exportar-form" class="form-container">
+                <div class="form-group">
+                    <label for="exportar-data-inicio">Data Início</label>
+                    <input type="date" id="exportar-data-inicio" />
+                </div>
+                <div class="form-group">
+                    <label for="exportar-data-fim">Data Fim</label>
+                    <input type="date" id="exportar-data-fim" />
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Dados para Exportar</label>
+                    <select id="exportar-tipo">
+                        <option value="prestacao">Prestação de Contas</option>
+                        <option value="folhaPonto">Folha de Ponto</option>
+                        <option value="horasExtras">Horas Extras</option>
+                        <option value="tudo">Todos</option>
+                    </select>
+                </div>
+                <div class="buttons-row">
+                    <button type="button" class="btn btn-primary" onclick="exportarDados()">Exportar para CSV</button>
+                </div>
+            </form>
+            <div class="ad-space">
+                <div class="ad-placeholder">Espaço para Publicidade</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
